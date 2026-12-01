@@ -21,7 +21,7 @@ readme = [
 
 [project]
 authors = [
-    {email = "patrickjamesroddy@gmail.com", name = "Patrick J. Roddy"},
+    { email = "patrickjamesroddy@gmail.com", name = "Patrick J. Roddy" },
 ]
 classifiers = [
     "Operating System :: POSIX",
@@ -93,10 +93,10 @@ ignore = [
 ]
 
 [tool.coverage]
-report = {skip_covered = true, sort = "cover"}
-run = {branch = true, parallel = true, source = [
+report = { skip_covered = true, sort = "cover" }
+run = { branch = true, parallel = true, source = [
     "sleplet",
-]}
+] }
 
 [tool.pytest.ini_options]
 addopts = [
@@ -120,9 +120,6 @@ xfail_strict = true
 [tool.ruff]
 fix = true
 force-exclude = true
-src = [
-    "src",
-]
 format.docstring-code-format = true
 format.preview = true
 lint.ignore = [
@@ -138,7 +135,7 @@ lint.ignore = [
     "N803",
     "N806",
 ]
-lint.isort = {known-first-party = [
+lint.isort = { known-first-party = [
     "sleplet",
 ], section-order = [
     "future",
@@ -147,11 +144,16 @@ lint.isort = {known-first-party = [
     "astro-info",
     "first-party",
     "local-folder",
-], sections = {"astro-info" = [
+], sections = { "astro-info" = [
     "pys2let",
     "pyssht",
-]}}
-lint.per-file-ignores = {"examples*" = [
+] } }
+lint.mccabe.max-complexity = 18
+lint.pep8-naming.classmethod-decorators = [
+    "classmethod",
+    "pydantic.field_validator",
+]
+lint.per-file-ignores = { "examples*" = [
     "D100",
     "INP001",
     "T201",
@@ -162,14 +164,12 @@ lint.per-file-ignores = {"examples*" = [
     "INP001",
     "S101",
     "SLF001",
-]}
+] }
 lint.select = [
     "ALL",
 ]
-lint.mccabe.max-complexity = 18
-lint.pep8-naming.classmethod-decorators = [
-    "classmethod",
-    "pydantic.field_validator",
+src = [
+    "src",
 ]
 
 [tool.setuptools_scm]
@@ -183,7 +183,8 @@ overrides."tool.ruff.lint.isort.section-order".inline_arrays = false
 [tool.ty]
 analysis.respect-type-ignore-comments = false
 rules.invalid-argument-type = "ignore"
-rules.unresolved-attribute = "ignore"
+rules.missing-attribute = "ignore"
+rules.missing-union-attribute = "ignore"
 src.include = [
     "src",
     "tests",
