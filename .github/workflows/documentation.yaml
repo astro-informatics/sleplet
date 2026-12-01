@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       # yamllint disable-line rule:line-length
-      - uses: paddyroddy/.github/actions/python/pdoc@67a4ca698e2e983c8a2edd3a970c7a297598b7dd # v0
+      - uses: paddyroddy/.github/actions/python/pdoc@0be862c684f646aa15158b7a328da450534dd0de # v0
         with:
           docs-dependency-section: docs
           gh-pages-publish-directory: ./html/sleplet
